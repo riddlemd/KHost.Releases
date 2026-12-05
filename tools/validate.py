@@ -23,6 +23,10 @@ BUILD_PROPS_URL = "https://raw.githubusercontent.com/riddlemd/KHost/main/Directo
 LEGACY_API_VERSION = 8
 # The contracts a plugin with nothing to load (themes only) needs: KHost's PluginRequirements.ContentOnly.
 CONTENT_ONLY = (1, 2, 0, None)
+# ...and one with nothing to load that ships Sound Board clips: KHost's PluginRequirements.SoundPacks.
+SOUND_PACKS = (1, 4, 0, None)
+# The audio a sound pack may ship: what a KHost console plays (KHost's PluginSoundFile.ContentTypes).
+SOUND_EXTENSIONS = (".mp3", ".m4a", ".aac", ".ogg", ".opus", ".wav", ".flac")
 LEGACY_CONTRACTS = (0, 61)
 SEMVER = re.compile(
     r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
@@ -234,17 +238,23 @@ def check_download(entry, release):
         error(rwhere, f"manifest apiVersion {manifest.get('apiVersion')} is not the catalog's {release.get('apiVersion')}")
     entry_assembly = manifest.get("entryAssembly", "")
     themes = manifest.get("themes") or []
-    if not entry_assembly and themes:
-        # A content-only plugin (themes and nothing to load): no .deps.json to read, so it needs the
-        # first contracts that accept one (KHost's PluginRequirements.ContentOnly).
+    sounds = manifest.get("sounds") or []
+    if not entry_assembly and (themes or sounds):
+        # A content-only plugin (themes and/or sounds, nothing to load): no .deps.json to read, so it needs the
+        # first contracts that accept what it carries (KHost's PluginRequirements.ContentOnly / SoundPacks).
         for theme in themes:
             file = str(theme.get("file", "")) if isinstance(theme, dict) else ""
             if not file.endswith(".css") or prefix + file not in names:
                 error(rwhere, f"theme file {file!r} is not a .css in the zip")
+        for sound in sounds:
+            file = str(sound.get("file", "")) if isinstance(sound, dict) else ""
+            if not file.lower().endswith(SOUND_EXTENSIONS) or prefix + file not in names:
+                error(rwhere, f"sound file {file!r} is not an audio file in the zip ({', '.join(SOUND_EXTENSIONS)})")
+        needed = SOUND_PACKS if sounds else CONTENT_ONLY
         listed = release.get("contractsVersion")
-        if listed is None or semver_key(parse_semver(listed) or (0, 0, 0, None)) != semver_key(CONTENT_ONLY):
-            error(rwhere, f"a content-only plugin needs contracts {format_semver(CONTENT_ONLY)}, "
-                          f"the catalog says {listed}")
+        if listed is None or semver_key(parse_semver(listed) or (0, 0, 0, None)) != semver_key(needed):
+            error(rwhere, f"a content-only plugin {'with sounds ' if sounds else ''}needs contracts "
+                          f"{format_semver(needed)}, the catalog says {listed}")
     elif not entry_assembly or prefix + entry_assembly not in names:
         error(rwhere, f"entryAssembly {entry_assembly!r} is not in the zip")
     else:
