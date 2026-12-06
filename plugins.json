@@ -45,6 +45,15 @@
       ],
       "releases": [
         {
+          "version": "1.0.1",
+          "contractsVersion": "0.61.0",
+          "apiVersion": 8,
+          "url": "https://github.com/ezhalden/KHost.Plugins.KaraFun/releases/download/v1.0.1/KHost.Plugins.KaraFun-1.0.1.zip",
+          "sha256": "fa016ae1d11414d20c7ef470940a382c501ed4a7ae6b684be427293951df0143",
+          "sizeBytes": 391608,
+          "released": "2026-12-05T21:33:05+00:00"
+        },
+        {
           "version": "1.0.0",
           "apiVersion": 8,
           "url": "https://github.com/ezhalden/KHost.Plugins.KaraFun/releases/download/v1.0.0/KHost.Plugins.KaraFun-1.0.0.zip",
@@ -240,6 +249,15 @@
         "Media provider"
       ],
       "releases": [
+        {
+          "version": "1.0.1",
+          "contractsVersion": "0.61.0",
+          "apiVersion": 8,
+          "url": "https://github.com/ezhalden/KHost.Plugins.YouTube/releases/download/v1.0.1/KHost.Plugins.YouTube-1.0.1.zip",
+          "sha256": "bf1da89018ae550b9ee2ea386e1802c77d522969aa471370e931238b95f939ff",
+          "sizeBytes": 38021,
+          "released": "2026-12-05T21:26:55+00:00"
+        },
         {
           "version": "1.0.0",
           "apiVersion": 8,
