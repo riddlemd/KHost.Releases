@@ -214,6 +214,16 @@
           "version": "1.3.0",
           "contractsVersion": "1.4.0",
           "apiVersion": 9,
+          "url": "https://github.com/riddlemd/KHost.Plugins.YouTubeMusic/releases/download/v1.3.0/KHost.Plugins.YouTubeMusic-1.3.0-macos.zip",
+          "sha256": "e5c37c08427f1de79b5c48524337349146af7eeab91c7a727258e05fae57cc8d",
+          "sizeBytes": 214081,
+          "released": "2026-12-11T01:47:21+00:00",
+          "rid": "macos"
+        },
+        {
+          "version": "1.3.0",
+          "contractsVersion": "1.4.0",
+          "apiVersion": 9,
           "url": "https://github.com/riddlemd/KHost.Plugins.YouTubeMusic/releases/download/v1.3.0/KHost.Plugins.YouTubeMusic-1.3.0-win.zip",
           "sha256": "f8a41d4728acb4d4accd83bca00a13d7864332d5691f640a73b8279a98d77d6c",
           "sizeBytes": 331967,
