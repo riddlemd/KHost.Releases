@@ -2,6 +2,29 @@
   "schemaVersion": 1,
   "plugins": [
     {
+      "id": "642da10e-161b-4eb4-a987-f6e6f94cc3c3",
+      "name": "Apple Music Break Music",
+      "author": "Michael Riddle",
+      "description": "Plays break music through the Music app on this Mac.",
+      "repository": "https://github.com/riddlemd/KHost.Plugins.AppleMusic",
+      "license": "MIT",
+      "capabilities": [
+        "Break music"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "contractsVersion": "1.4.0",
+          "apiVersion": 9,
+          "url": "https://github.com/riddlemd/KHost.Plugins.AppleMusic/releases/download/v1.0.0/KHost.Plugins.AppleMusic-1.0.0-macos.zip",
+          "sha256": "7f6953dbd718030b0813b5922425e5e38a56562b0cb1f98c14470f1ba17cb957",
+          "sizeBytes": 26414,
+          "released": "2026-12-19T18:42:42+00:00",
+          "rid": "macos"
+        }
+      ]
+    },
+    {
       "id": "c7a41e92-3d58-4b06-8f13-6ad9c25e7b40",
       "name": "Chromecast",
       "author": "Michael Riddle",
