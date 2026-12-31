@@ -25,39 +25,6 @@
       ]
     },
     {
-      "id": "c7a41e92-3d58-4b06-8f13-6ad9c25e7b40",
-      "name": "Chromecast",
-      "author": "Michael Riddle",
-      "description": "Sends the song to a Chromecast receiver on the local network.",
-      "repository": "https://github.com/riddlemd/KHost.Plugins.Chromecast",
-      "capabilities": [
-        "Display provider"
-      ],
-      "releases": [
-        {
-          "version": "1.2.0",
-          "apiVersion": 8,
-          "url": "https://github.com/riddlemd/KHost.Plugins.Chromecast/releases/download/v1.2.0/KHost.Plugins.Chromecast-1.2.0.zip",
-          "sha256": "feff77c93fe816decbb6a6937f7bcec62640fd62c92d8256807fba4ae9200352",
-          "sizeBytes": 966993
-        },
-        {
-          "version": "1.1.0",
-          "apiVersion": 6,
-          "url": "https://github.com/riddlemd/KHost.Plugins.Chromecast/releases/download/v1.1.0/KHost.Plugins.Chromecast-1.1.0.zip",
-          "sha256": "6815dd58362dc92621001ad4dc78c93d1978f5908bdaaaaad7679a6d3cf083af",
-          "sizeBytes": 966985
-        },
-        {
-          "version": "1.0.0",
-          "apiVersion": 1,
-          "url": "https://github.com/riddlemd/KHost.Plugins.Chromecast/releases/download/v1.0.0/KHost.Plugins.Chromecast-1.0.0.zip",
-          "sha256": "02ae6c49cc5740991802ece93051b588b244d28fa7b8c19405ba1e3b62a32837",
-          "sizeBytes": 1197583
-        }
-      ]
-    },
-    {
       "id": "e9a7a203-2aae-4f30-b320-e39942a286ed",
       "name": "KaraFun Integration",
       "author": "Ezra Halden",
